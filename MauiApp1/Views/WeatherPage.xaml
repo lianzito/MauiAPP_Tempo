@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiApp1.ViewModels"
+             x:Class="MauiApp1.Views.WeatherPage"
+             Title="Previsão do Tempo">
+    <Grid RowDefinitions="Auto, Auto, *">
+
+        <VerticalStackLayout Grid.Row="0" Padding="20" BackgroundColor="#f0f0f0">
+            <Label Text="Consultar Previsão" FontAttributes="Bold" FontSize="18"/>
+            <Entry Placeholder="Digite o nome da cidade" Text="{Binding CidadeBusca}" />
+            <Button Text="Buscar" Command="{Binding BuscarPrevisaoCommand}" Margin="0,10,0,0"/>
+            <Label Text="{Binding ResultadoTexto}" FontSize="16" TextColor="Blue" HorizontalOptions="Center" Margin="0,10,0,0"/>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Grid.Row="1" Padding="10">
+            <Label Text="Filtrar Histórico" FontAttributes="Bold" />
+            <HorizontalStackLayout Spacing="10">
+                <Label Text="De:" VerticalOptions="Center"/>
+                <DatePicker Date="{Binding DataInicio}" />
+                <Label Text="Até:" VerticalOptions="Center"/>
+                <DatePicker Date="{Binding DataFim}" />
+            </HorizontalStackLayout>
+            <Button Text="Aplicar Filtro" Command="{Binding CarregarHistoricoCommand}" HeightRequest="40" Margin="0,5,0,0"/>
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Historico}" Margin="10">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,5" Padding="10">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Cidade}" FontAttributes="Bold" />
+                            <HorizontalStackLayout Spacing="10">
+                                <Label Text="{Binding Temperatura}" TextColor="Red"/>
+                                <Label Text="{Binding Descricao}" />
+                            </HorizontalStackLayout>
+                            <Label Text="{Binding DataConsulta, StringFormat='{0:dd/MM/yyyy HH:mm}'}" FontSize="12" TextColor="Gray"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
